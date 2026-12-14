@@ -45,5 +45,62 @@ namespace Project_OOD
             txtPassword.Clear();
             txtUrl.Clear();
         }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (lstEntries.SelectedItem == null)
+            {
+                MessageBox.Show("Select an entry first.");
+                return;
+            }
+
+            VaultEntry selected = (VaultEntry)lstEntries.SelectedItem;
+            vault.RemoveEntry(selected);
+            RefreshList();
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            RefreshList();
+        }
+
+        private void lstEntries_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (lstEntries.SelectedItem is LoginEntry login)
+            {
+                txtTitle.Text = login.Title;
+                txtUsername.Text = login.Username;
+                txtPassword.Text = login.Password;
+                txtUrl.Text = login.Url;
+            }
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (lstEntries.SelectedItem is LoginEntry login)
+            {
+                if (txtTitle.Text == "")
+                {
+                    MessageBox.Show("Title cannot be empty.");
+                    return;
+                }
+
+                login.Title = txtTitle.Text;
+                login.Username = txtUsername.Text;
+                login.Password = txtPassword.Text;
+                login.Url = txtUrl.Text;
+
+                RefreshList();
+            }
+            else
+            {
+                MessageBox.Show("Select a login entry first.");
+            }
+        }
+
+        private void chkShowPasswod_CheckedChanged(object sender, EventArgs e)
+        {
+            txtPassword.UseSystemPasswordChar = !chkShowPasswod.Checked;
+        }
     }
 }

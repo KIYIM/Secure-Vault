@@ -50,6 +50,7 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(189, 23);
             txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // lstEntries
             // 
@@ -58,6 +59,7 @@
             lstEntries.Name = "lstEntries";
             lstEntries.Size = new Size(189, 274);
             lstEntries.TabIndex = 1;
+            lstEntries.SelectedIndexChanged += lstEntries_SelectedIndexChanged;
             // 
             // btnAdd
             // 
@@ -77,6 +79,7 @@
             btnEdit.TabIndex = 3;
             btnEdit.Text = "Edit";
             btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnDelete
             // 
@@ -86,6 +89,7 @@
             btnDelete.TabIndex = 4;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // label1
             // 
@@ -160,6 +164,7 @@
             chkShowPasswod.TabIndex = 13;
             chkShowPasswod.Text = "Show password";
             chkShowPasswod.UseVisualStyleBackColor = true;
+            chkShowPasswod.CheckedChanged += chkShowPasswod_CheckedChanged;
             // 
             // MainForm
             // 
