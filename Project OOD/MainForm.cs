@@ -15,6 +15,7 @@ namespace Project_OOD
         public MainForm()
         {
             InitializeComponent();
+            txtPassword.UseSystemPasswordChar = true;
         }
 
         private void RefreshList()
